@@ -14,6 +14,7 @@ Portfolio/learning project: an Android app that transcribes WhatsApp voice notes
 ## Repo layout
 ```
 benchmark/   scripts for running models and scoring (Phase 0)
+tests/       pytest tests for the scoring code
 backend/     FastAPI service (Phase 1)
 app/         React Native app (Phase 2)
 results/     score tables (CSV) and charts: committed
@@ -25,12 +26,11 @@ data/        audio + reference transcripts: NEVER committed
 - Keep everything free / free-tier. No paid APIs.
 
 ## How to work with me
-- This is a learning project. Before editing, explain your plan and wait for my go-ahead on anything non-trivial.
+- I delegate the coding to you, including the core logic. Deliver it as a pull request that I review.
 - Explain the *why* behind code and design choices, especially in areas new to me.
-- Prefer small, runnable steps I can test over large code dumps.
-- I want to write the core logic myself (WER scoring, FastAPI endpoint, share-intent handling). For those, guide and review rather than write it for me unless I ask.
+- This is still a learning project: keep the code simple enough for me to explain, and give me steps I can run and test.
 - Tell me plainly when my approach is wrong or there's a better way.
 - Write clear commit messages.
 
 ## Current phase
-Phase 0: Benchmark Whisper tiny/base/small on ~20 self-recorded voice notes + an AfriSpeech-200 slice. See the Phase 0 checklist in the claude.ai Project.
+Phase 0: Benchmark Whisper tiny/base/small on ~20 self-recorded voice notes + a slice of OpenSLR SLR70 (Nigerian English, read aloud). SLR70 replaced AfriSpeech-200, whose access request was never answered.
