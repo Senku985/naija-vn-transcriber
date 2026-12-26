@@ -9,7 +9,7 @@ It's a learning project, built in the open and using only free tools.
 | Phase | What | State |
 |---|---|---|
 | 0. Benchmark | Measure how well Whisper tiny, base and small handle Nigerian speech | **In progress.** Read-aloud English is done; real voice notes are next |
-| 1. Pipeline | FastAPI service: audio in, transcript out | Not started |
+| 1. Pipeline | FastAPI service: audio in, transcript out | **First version works**, using `small` until the voice notes are scored |
 | 2. Android app | Share a voice note to the app, then read or copy the transcript | Not started |
 | 3. Stretch | On-device transcription, summaries, or translation to English | Not started |
 
@@ -36,7 +36,7 @@ It's a learning project, built in the open and using only free tools.
 - **Nothing about Pidgin, mixed languages or noise.** SLR70 is clean English read from a script. Real voice notes will almost certainly score worse, and they are what the app is for.
 - **Speed on other computers.** These times are from a 4-core cloud server with no GPU. Compare the models with each other, but time them again on the machine you'll use.
 
-So `small` is the leading choice for Phase 1, but it isn't final until the voice notes are scored.
+So the Phase 1 API uses `small` for now. That isn't final until the voice notes are scored, and changing it is one setting.
 
 ## How the benchmark works
 
@@ -96,16 +96,42 @@ For a quick look at a single file: `python benchmark/try_one.py path/to/audio.op
 
 You can add recordings whenever you like. `run.py` only processes the new ones.
 
+### Start the API
+
+```bash
+python -m uvicorn backend.main:app
+```
+
+Wait for "Application startup complete", then open <http://127.0.0.1:8000/docs>. Choose **POST /transcribe**, click **Try it out**, pick a voice note and click **Execute**. You get back something like:
+
+```json
+{
+  "text": "what was said",
+  "language": "en",
+  "audio_seconds": 4.35,
+  "processing_seconds": 1.23,
+  "model": "small"
+}
+```
+
+- **Language:** `en` unless you send another code in `language`. Send `auto` to let Whisper guess.
+- **Limits:** 25 MB and 15 minutes per file. Requests are transcribed one at a time, because one already uses several CPU cores.
+- **Another model:** set the `WHISPER_MODEL` environment variable to `tiny` or `base` before starting. In PowerShell, that's `$env:WHISPER_MODEL = "tiny"`.
+- **Privacy:** the audio is deleted once it has been decoded, and transcripts aren't saved.
+- **Only your computer can reach it.** There's no login yet, so don't put it on the internet.
+- **Known problem:** Whisper can invent a word or two when a recording is silent.
+
 ## Layout
 
 ```
 benchmark/   fetch_slr70.py, run.py, score.py, chart.py and their helpers
-tests/       tests for the scoring (run with: python -m pytest)
+backend/     the FastAPI service
+tests/       tests for the scoring and the API (run with: python -m pytest)
 results/     score tables and charts
 data/        audio and transcripts, kept out of git
 ```
 
-`backend/` and `app/` will arrive with phases 1 and 2.
+`app/` will arrive with Phase 2.
 
 ## Privacy
 

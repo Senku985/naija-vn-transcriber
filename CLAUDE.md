@@ -14,7 +14,7 @@ Portfolio/learning project: an Android app that transcribes WhatsApp voice notes
 ## Repo layout
 ```
 benchmark/   scripts for running models and scoring (Phase 0)
-tests/       pytest tests for the scoring code
+tests/       pytest tests for the scoring code and the API
 backend/     FastAPI service (Phase 1)
 app/         React Native app (Phase 2)
 results/     score tables (CSV) and charts: committed
@@ -33,4 +33,6 @@ data/        audio + reference transcripts: NEVER committed
 - Write clear commit messages.
 
 ## Current phase
-Phase 0: Benchmark Whisper tiny/base/small on ~20 self-recorded voice notes + a slice of OpenSLR SLR70 (Nigerian English, read aloud). SLR70 replaced AfriSpeech-200, whose access request was never answered.
+Phase 0: Benchmark Whisper tiny/base/small on ~20 self-recorded voice notes + a slice of OpenSLR SLR70 (Nigerian English, read aloud). SLR70 replaced AfriSpeech-200, whose access request was never answered. Still to do: score the self-recorded voice notes.
+
+Phase 1 has started alongside it: `backend/` has a working `/transcribe` endpoint that uses `small` until those scores are in. It doesn't use PostgreSQL yet.
