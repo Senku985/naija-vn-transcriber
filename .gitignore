@@ -1,8 +1,3 @@
-# Python
-.venv/
-__pycache__/
-*.pyc
-
 # Private data: never commit
 data/
 *.opus
@@ -10,8 +5,21 @@ data/
 *.wav
 *.mp3
 *.m4a
+*.aac
+*.amr
+*.flac
+
+# Secrets
+.env
+
+# Model weights
+models/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # Editor
 .idea/
-
-models/
